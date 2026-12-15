@@ -10,7 +10,7 @@ concurrency:
 jobs:
   build:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -26,7 +26,8 @@ jobs:
       - name: Verify and package
         run: |
           python3 tools/audit.py
-          sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+          test -r "$ANDROID_HOME/platforms/android-36/android.jar"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner"
           ./gradlew --no-daemon --stacktrace :sdk:android:testDebugUnitTest :sdk:android:assembleRelease :examples:android:assembleDebug
           npm test
           python3 tools/package.py
@@ -36,7 +37,7 @@ jobs:
           path: releases/v0.1.0-beta/*
           if-no-files-found: error
   publish:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build
     permissions:
       contents: write
