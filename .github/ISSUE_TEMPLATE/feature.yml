@@ -1,0 +1,9 @@
+name: Request a feature
+description: Share an integration need or rule improvement
+body:
+  - type: textarea
+    id: use
+    attributes:
+      label: Use case and proposed behavior
+    validations:
+      required: true

@@ -1,0 +1,8 @@
+OpenMotionVerify
+Copyright 2026 Studio Genie
+
+The activity evaluator and Android sensor collection were adapted from
+Studio Genie's MotionVerify SDK developed for MountainMate.
+
+Gradle Wrapper scripts and JAR are provided by Gradle under Apache-2.0.
+See docs/DEPENDENCIES.md for build and runtime dependency notices.

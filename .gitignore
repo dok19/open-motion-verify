@@ -1,0 +1,16 @@
+.gradle/
+**/build/
+.idea/
+local.properties
+releases/
+rehearsals/
+*.db
+*.sqlite*
+*.log
+*.jks
+*.keystore
+.env*
+node_modules/
+*.apk
+*.aar
+*.zip

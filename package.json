@@ -1,0 +1,11 @@
+{
+  "name": "open-motion-verify-reference",
+  "version": "0.1.0-beta",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node examples/server/demo.mjs"
+  }
+}

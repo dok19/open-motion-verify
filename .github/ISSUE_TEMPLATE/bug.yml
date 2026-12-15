@@ -1,0 +1,22 @@
+name: Report a bug
+description: Report an SDK behavior with synthetic or redacted evidence
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: SDK version and Android/device environment
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Use a synthetic example. For security reports use the private Security channel.
+    validations:
+      required: true
