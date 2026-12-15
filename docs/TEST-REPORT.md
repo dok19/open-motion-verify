@@ -7,6 +7,10 @@
 - The original app's 17 server tests also include app-specific passport, social, competition, reward and live-update features. The standalone suite covers relevant verification behaviors without importing those services.
 - Android instrumentation exercises foreground lifecycle, real Android Keystore signing and an app-private queue on an API 36 emulator. It simulates a transport failure and duplicate acknowledgement. Phone sensors and users are not the source of synthetic fixtures.
 
+## Local release rehearsal
+
+Windows x64, JDK 17, Android SDK 36 and Gradle 8.14.3. Kotlin 22/22 and Node 26/26 passed. A fresh Git clone rebuilt the AAR with the same SHA-256 as the original build. The API 36 emulator returned a signed sensor summary that the Node verifier opened successfully. The emulator checked recording controls and local queue behavior. The sample contained one window without a verified real route.
+
 ## Field validation plan
 
 | Track | Procedure |

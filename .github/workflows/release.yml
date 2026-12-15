@@ -1,12 +1,15 @@
 name: Publish beta
 on:
-  push:
-    tags: ['v0.1.0-beta']
+  workflow_dispatch:
 
 permissions:
   contents: read
+concurrency:
+  group: openmotionverify-v0-1-0-beta
+  cancel-in-progress: false
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -47,4 +50,4 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           sha256sum -c SHA256SUMS.txt
-          gh release create v0.1.0-beta --verify-tag --prerelease --title "OpenMotionVerify v0.1.0-beta" --generate-notes -- *.aar *.apk *.zip *.md SHA256SUMS.txt
+          gh release create v0.1.0-beta --target "$GITHUB_SHA" --prerelease --title "OpenMotionVerify v0.1.0-beta" --generate-notes -- *.aar *.apk *.zip *.md SHA256SUMS.txt
